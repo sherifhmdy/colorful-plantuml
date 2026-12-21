@@ -18,9 +18,10 @@
 
 !$GV_VERSION ?= "2.0"
 !$GV_STYLE   ?= 1
+!$GV_BASE ?= "https://raw.githubusercontent.com/sherifhmdy/colorful-plantuml/main/gvar"
 
-!include_once gvar/colors.puml
-!include_once gvar/http.puml
-!include_once gvar/macros.puml
-!include_once gvar/style.puml
+!include_once %get_variable_value("$GV_BASE")/colors.puml
+!include_once %get_variable_value("$GV_BASE")/http.puml
+!include_once %get_variable_value("$GV_BASE")/macros.puml
+!include_once %get_variable_value("$GV_BASE")/style.puml
  
