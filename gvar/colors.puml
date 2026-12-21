@@ -1,0 +1,12 @@
+!$COLOR_GET     ?= "darkgreen"
+!$COLOR_POST    ?= "darkorange"
+!$COLOR_PUT     ?= "blue"
+!$COLOR_PATCH   ?= "Turquoise"
+!$COLOR_DELETE  ?= "darkred"
+!$COLOR_HEAD    ?= "gray"
+!$COLOR_OPTIONS ?= "gray"
+
+' --- outcome colours ---
+!$COLOR_OK      ?= "darkgreen"
+!$COLOR_ERR     ?= "red"
+!$COLOR_REDIR   ?= "darkblue"

@@ -1,0 +1,14 @@
+' gvar/style.puml - minimal shared tweaks only. Colors/look belong in the theme
+' (themes/puml-theme-vodafone-eg.puml), so they are not duplicated here.
+' Disable per diagram with:  !$GV_STYLE = 0   (before the include)
+
+!if ($GV_STYLE == 1)
+<style>
+sequenceDiagram {
+  arrow {
+    LineThickness 1.2
+  }
+}
+</style>
+!endif
+ 

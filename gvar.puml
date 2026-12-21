@@ -1,0 +1,26 @@
+' =============================================================================
+' gvar.puml  -  single entry point for shared PlantUML standards  (v2.0)
+'
+' USAGE (in every diagram, right after @startuml):
+'     !include_once gvar.puml
+'
+' OVERRIDE per diagram: set BEFORE the include.
+'     !$GV_STYLE = 0          (skips the shared <style> block)
+'
+' MODULES (all loaded from here, so VS Code only needs this one path):
+'     gvar/colors.puml   palette + method colours
+'     gvar/http.puml     HTTP methods, status maps ($SUCCESS / $ERROR), $BG
+'     gvar/macros.puml   $req / $resp / $status / $http_legend helpers
+'     gvar/style.puml    shared <style> block (toggle with $GV_STYLE)
+'
+' BACKWARD COMPATIBLE with v1: $GET $POST $PUT $DELETE $PATCH $ERROR $SUCCESS $BG
+' =============================================================================
+
+!$GV_VERSION ?= "2.0"
+!$GV_STYLE   ?= 1
+
+!include_once gvar/colors.puml
+!include_once gvar/http.puml
+!include_once gvar/macros.puml
+!include_once gvar/style.puml
+ 

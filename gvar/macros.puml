@@ -1,0 +1,73 @@
+' gvar/macros.puml - helpers that enforce the standard so labels are never hand-built.
+' Needs gvar/http.puml (loaded first by gvar.puml).
+
+' $status("404") -> coloured "404, Not Found"; unknown codes fall back to the bare code.
+!function $status($code)
+  !if %json_key_exists($SUCCESS, $code)
+    !return $SUCCESS[$code]
+  !elseif %json_key_exists($ERROR, $code)
+    !return $ERROR[$code]
+  !else
+    !return $code
+  !endif
+!endfunction
+
+' $is_error("404") -> 1 / 0
+!function $is_error($code)
+  !if %json_key_exists($ERROR, $code)
+    !return 1
+  !else
+    !return 0
+  !endif
+!endfunction
+
+
+' $isHexColor("#E60000") -> 1 / 0
+!function $isHexColor($value)
+    !return %substr($value, 0, 1) == "#"
+!endfunction
+
+' Request arrow.   $req(Client, API, $GET, "/users/{id}")
+!procedure $req($from, $to, $method, $path)
+  $from -> $to : $method $path
+!endprocedure
+
+' Response arrow, coloured by outcome.   $resp(API, Client, "404", "user missing")
+!procedure $resp($from, $to, $code, $text = "")
+  !if ($is_error($code) == 1)
+    $from -[#red,dashed]-> $to : $status($code) $text
+  !else
+    $from -[#darkgreen,dashed]-> $to : $status($code) $text
+  !endif
+!endprocedure
+
+' Optional legend for the diagram.   $http_legend()
+!procedure $http_legend()
+legend right
+  |= Method |= Meaning |
+  | $GET | read |
+  | $POST | create / action |
+  | $PUT | replace |
+  | $PATCH | partial update |
+  | $DELETE | remove |
+endlegend
+!endprocedure
+
+
+
+!procedure $showLegend($config)
+
+legend right
+  !if $config.title
+  <b>$config.title:</b>
+  !endif
+  !foreach $item in $config.items
+  !if $isHexColor($$item.label)
+  <#E60000,#E60000>| <$item.label> | $item.description |
+  !else
+  <#E60000,#E60000>| <b>$item.label</b> | $item.description |
+  !endif
+  !endfor
+end legend
+
+!endprocedure

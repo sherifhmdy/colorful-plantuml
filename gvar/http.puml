@@ -1,0 +1,54 @@
+' gvar/http.puml - HTTP methods and status maps.
+' Needs gvar/colors.puml (loaded first by gvar.puml).
+
+' --- methods (same names as v1) ---
+!$GET     = "<color:" + $COLOR_GET     + "><b><i>GET</i></b></color>"
+!$POST    = "<color:" + $COLOR_POST    + "><b><i>POST</i></b></color>"
+!$PUT     = "<color:" + $COLOR_PUT     + "><b><i>PUT</i></b></color>"
+!$PATCH   = "<color:" + $COLOR_PATCH   + "><b><i>PATCH</i></b></color>"
+!$DELETE  = "<color:" + $COLOR_DELETE  + "><b><i>DELETE</i></b></color>"
+!$HEAD    = "<color:" + $COLOR_HEAD    + "><b><i>HEAD</i></b></color>"
+!$OPTIONS = "<color:" + $COLOR_OPTIONS + "><b><i>OPTIONS</i></b></color>"
+
+' --- status maps ---
+' JSON values cannot be built from variables, so colours are literal here.
+' If you change $COLOR_OK / $COLOR_ERR / $COLOR_REDIR, update these too.
+' Access: $SUCCESS["200"]  or  $status("200")  (see macros.puml)
+!$ERROR = {
+    "default" : "<color:red><b>ERROR</b></color>",
+    "400" : "<color:red><b>400, Bad Request</b></color>",
+    "401" : "<color:red><b>401, Unauthorized</b></color>",
+    "403" : "<color:red><b>403, Forbidden</b></color>",
+    "404" : "<color:red><b>404, Not Found</b></color>",
+    "405" : "<color:red><b>405, Method Not Allowed</b></color>",
+    "408" : "<color:red><b>408, Request Timeout</b></color>",
+    "409" : "<color:red><b>409, Conflict</b></color>",
+    "422" : "<color:red><b>422, Unprocessable Entity</b></color>",
+    "429" : "<color:red><b>429, Too Many Requests</b></color>",
+    "500" : "<color:red><b>500, Internal Server Error</b></color>",
+    "502" : "<color:red><b>502, Bad Gateway</b></color>",
+    "503" : "<color:red><b>503, Service Unavailable</b></color>",
+    "504" : "<color:red><b>504, Gateway Timeout</b></color>",
+    "bg"  : "#f1989836"
+}
+
+!$SUCCESS = {
+    "default" : "<color:darkgreen><b>SUCCESS</b></color>",
+    "200" : "<color:darkgreen><b>200, OK</b></color>",
+    "201" : "<color:darkgreen><b>201, Created</b></color>",
+    "202" : "<color:darkgreen><b>202, Accepted</b></color>",
+    "204" : "<color:darkgreen><b>204, No Content</b></color>",
+    "301" : "<color:darkblue><b>301, Moved Permanently</b></color>",
+    "302" : "<color:darkblue><b>302, Found</b></color>",
+    "304" : "<color:darkblue><b>304, Not Modified</b></color>",
+    "bg"  : "#c3ecba7d"
+}
+
+' --- background colours (kept from v1; $BG.success/$BG.error mirror the maps) ---
+!$BG = {
+    "eapic"   : "#ebfaa08c",
+    "ext"     : "#85fc6e79",
+    "success" : "#c3ecba7d",
+    "error"   : "#f1989836"
+}
+ 
