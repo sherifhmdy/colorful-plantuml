@@ -1,0 +1,356 @@
+' =============================================================================
+' puml-theme-blue.puml  
+'
+' USAGE:
+'     @startuml
+'     !theme blue from <folder, or raw GitHub URL of the folder>
+'
+' LABEL RULE:
+'     name drawn INSIDE the shape  -> white, bold
+'     name drawn BELOW the icon    -> black
+'
+' PALETTE (slot  hex  provenance  role):
+'     PRIMARY  #0038FF  site-only      services, actions, components, states
+'                                      (theme --p, .arb-bg-[#0038FF], CTA buttons)
+'     TINT     #EBEFFF  derived        notes, composite-state body (PRIMARY 8% on white)
+'     TEXT     #25282B  house default  arrows, labels, note text
+'                                      (site ink #000045 is not near-neutral)
+'     GRAY     #72788E  site-only      lifelines, swimlane lines (.arb-text-[#72788E])
+'     S1       #9C2AA0  house default  sequence collections
+'     S2       #081B45  site-only      queue (.arb-bg-[#081b45])
+'     S3       #01B2FE  site-only      sequence boundary (theme --a, accent)
+'     S4       #EA0C31  derived        control, decision/fork bars, choice, interface
+'                                      (site #F43554 darkened to 4.5:1 with white)
+'     S5       #C7C2ED  site-only      sequence entity (.arb-bg-spindle)
+'     S6       #0C8059  derived        database (site #12C68B darkened to 4.5:1)
+'
+' FONT: site uses "Rubik" (h1; body falls back to system sans). Theme uses
+'       SansSerif; to use the brand font, render `listfonts`, then set
+'       $TH_FONT to the exact installed name.
+'
+' LIMITS (PlantUML 1.2026.8): a simple state can't have a separate header
+'       band; name and description share one fill. Composite states do.
+' =============================================================================
+
+!$TH_PRIMARY = "#0038FF"
+!$TH_TINT    = "#EBEFFF"
+!$TH_TEXT    = "#25282B"
+!$TH_GRAY    = "#72788E"
+!$TH_BLACK   = "#000000"
+!$TH_WHITE   = "#FFFFFF"
+!$TH_S1      = "#9C2AA0"
+!$TH_S2      = "#081B45"
+!$TH_S3      = "#01B2FE"
+!$TH_S4      = "#EA0C31"
+!$TH_S5      = "#C7C2ED"
+!$TH_S6      = "#0C8059"
+!$TH_FONT    = "SansSerif"
+
+skinparam DefaultFontName $TH_FONT
+skinparam BackgroundColor $TH_WHITE
+skinparam roundCorner 15
+skinparam shadowing true
+
+skinparam sequence {
+  ArrowColor $TH_TEXT
+  ArrowFontColor $TH_TEXT
+  LifeLineBorderColor $TH_GRAY
+  LifeLineBackgroundColor $TH_WHITE
+  ParticipantBackgroundColor $TH_PRIMARY
+  ParticipantBorderColor $TH_PRIMARY
+  ParticipantFontColor $TH_WHITE
+  CollectionsBackgroundColor $TH_S1
+  CollectionsBorderColor #%darken($TH_S1, 30)
+  CollectionsFontColor $TH_WHITE
+  QueueBackgroundColor $TH_S2
+  QueueBorderColor #%darken($TH_S2, 30)
+  QueueFontColor $TH_WHITE
+  ActorBackgroundColor $TH_WHITE
+  ActorBorderColor $TH_PRIMARY
+  ActorFontColor $TH_BLACK
+  BoundaryBackgroundColor $TH_S3
+  BoundaryBorderColor #%darken($TH_S3, 30)
+  BoundaryFontColor $TH_BLACK
+  ControlBackgroundColor $TH_S4
+  ControlBorderColor #%darken($TH_S4, 30)
+  ControlFontColor $TH_BLACK
+  EntityBackgroundColor $TH_S5
+  EntityBorderColor #%darken($TH_S5, 30)
+  EntityFontColor $TH_BLACK
+  DatabaseBackgroundColor $TH_S6
+  DatabaseBorderColor #%darken($TH_S6, 30)
+  DatabaseFontColor $TH_BLACK
+  GroupBorderColor $TH_PRIMARY
+  ReferenceBorderColor $TH_PRIMARY
+  ReferenceBackgroundColor $TH_WHITE
+  ReferenceHeaderBackgroundColor $TH_PRIMARY
+  ReferenceFontColor $TH_TEXT
+  ReferenceHeaderFontColor $TH_WHITE
+  BoxBorderColor $TH_PRIMARY
+}
+skinparam note {
+  BackgroundColor $TH_TINT
+  BorderColor $TH_PRIMARY
+  FontColor $TH_TEXT
+}
+
+<style>
+' root is inherited by EVERY diagram type: font only, never colors.
+root {
+  FontName $TH_FONT
+}
+title {
+  FontSize 19
+  FontColor $TH_PRIMARY
+  LineThickness 0
+}
+note {
+  BackGroundColor $TH_TINT
+  LineColor $TH_PRIMARY
+  FontColor $TH_TEXT
+}
+
+sequenceDiagram {
+  BackGroundColor $TH_WHITE
+  FontColor $TH_TEXT
+  LineColor $TH_TEXT
+  participant {
+    BackGroundColor $TH_PRIMARY
+    LineColor $TH_PRIMARY
+    LineThickness 1
+    FontColor $TH_WHITE
+    FontStyle bold
+    RoundCorner 15
+  }
+  collections {
+    BackGroundColor $TH_S1
+    LineColor #%darken($TH_S1, 30)
+    LineThickness 0.8
+    FontColor $TH_WHITE
+    FontStyle bold
+    RoundCorner 15
+  }
+  queue {
+    BackGroundColor $TH_S2
+    LineColor #%darken($TH_S2, 30)
+    LineThickness 0.8
+    FontColor $TH_WHITE
+    FontStyle bold
+    RoundCorner 15
+  }
+  actor {
+    BackGroundColor $TH_WHITE
+    LineColor $TH_PRIMARY
+    LineThickness 1.3
+    FontColor $TH_BLACK
+  }
+  boundary {
+    BackGroundColor $TH_S3
+    LineColor #%darken($TH_S3, 30)
+    LineThickness 0.8
+    FontColor $TH_BLACK
+  }
+  control {
+    BackGroundColor $TH_S4
+    LineColor #%darken($TH_S4, 30)
+    LineThickness 0.8
+    FontColor $TH_BLACK
+  }
+  entity {
+    BackGroundColor $TH_S5
+    LineColor #%darken($TH_S5, 30)
+    LineThickness 0.8
+    FontColor $TH_BLACK
+  }
+  database {
+    BackGroundColor $TH_S6
+    LineColor #%darken($TH_S6, 30)
+    LineThickness 0.8
+    FontColor $TH_BLACK
+  }
+  lifeLine {
+    LineColor $TH_GRAY
+  }
+  arrow {
+    LineColor $TH_TEXT
+    FontColor $TH_TEXT
+  }
+  note {
+    BackGroundColor $TH_TINT
+    LineColor $TH_PRIMARY
+    FontColor $TH_TEXT
+  }
+  group {
+    BackGroundColor $TH_WHITE
+    LineColor $TH_PRIMARY
+    FontColor $TH_TEXT
+  }
+  groupHeader {
+    BackGroundColor $TH_PRIMARY
+    LineColor $TH_PRIMARY
+    FontColor $TH_WHITE
+  }
+  reference {
+    BackGroundColor $TH_WHITE
+    LineColor $TH_PRIMARY
+    FontColor $TH_TEXT
+  }
+  referenceHeader {
+    BackGroundColor $TH_PRIMARY
+    LineColor $TH_PRIMARY
+    FontColor $TH_WHITE
+  }
+  box {
+    LineColor $TH_PRIMARY
+    LineThickness 0.8
+    RoundCorner 15
+  }
+}
+
+activityDiagram {
+  activity {
+    BackGroundColor $TH_PRIMARY
+    LineColor $TH_PRIMARY
+    FontColor $TH_WHITE
+    FontStyle bold
+    RoundCorner 15
+  }
+  diamond {
+    BackGroundColor $TH_S4
+    LineColor $TH_S4
+    FontColor $TH_WHITE
+  }
+  activityBar {
+    BackGroundColor $TH_S4
+    LineColor $TH_S4
+  }
+  circle {
+    start, stop, end {
+      BackGroundColor $TH_BLACK
+      LineColor $TH_BLACK
+    }
+  }
+  partition {
+    LineColor $TH_PRIMARY
+    FontColor $TH_PRIMARY
+    FontStyle bold
+  }
+  swimlane {
+    LineColor $TH_GRAY
+    FontColor $TH_PRIMARY
+    FontStyle bold
+  }
+  arrow {
+    LineColor $TH_TEXT
+    FontColor $TH_TEXT
+  }
+}
+
+componentDiagram {
+  component {
+    BackGroundColor $TH_PRIMARY
+    LineColor $TH_PRIMARY
+    FontColor $TH_WHITE
+    FontStyle bold
+  }
+  interface {
+    BackGroundColor $TH_S4
+    LineColor $TH_S4
+    FontColor $TH_TEXT
+  }
+  database {
+    BackGroundColor $TH_S6
+    LineColor #%darken($TH_S6, 30)
+    LineThickness 0.8
+    FontColor $TH_WHITE
+    FontStyle bold
+  }
+  queue {
+    BackGroundColor $TH_S2
+    LineColor #%darken($TH_S2, 30)
+    LineThickness 0.8
+    FontColor $TH_WHITE
+    FontStyle bold
+  }
+  actor {
+    BackGroundColor $TH_WHITE
+    LineColor $TH_PRIMARY
+    LineThickness 1.3
+    FontColor $TH_BLACK
+  }
+  ' containers: one selector each (a comma list only partly applies)
+  node {
+    BackGroundColor $TH_WHITE
+    LineColor $TH_PRIMARY
+    LineThickness 1
+    FontColor $TH_TEXT
+  }
+  package {
+    BackGroundColor $TH_WHITE
+    LineColor $TH_PRIMARY
+    LineThickness 1
+    FontColor $TH_TEXT
+  }
+  cloud {
+    BackGroundColor $TH_WHITE
+    LineColor $TH_PRIMARY
+    LineThickness 1
+    FontColor $TH_TEXT
+  }
+  folder {
+    BackGroundColor $TH_WHITE
+    LineColor $TH_PRIMARY
+    LineThickness 1
+    FontColor $TH_TEXT
+  }
+  frame {
+    BackGroundColor $TH_WHITE
+    LineColor $TH_PRIMARY
+    LineThickness 1
+    FontColor $TH_TEXT
+  }
+  rectangle {
+    BackGroundColor $TH_WHITE
+    LineColor $TH_PRIMARY
+    LineThickness 1
+    FontColor $TH_TEXT
+  }
+  arrow {
+    LineColor $TH_TEXT
+    FontColor $TH_TEXT
+  }
+}
+
+stateDiagram {
+  state {
+    BackGroundColor $TH_PRIMARY
+    LineColor $TH_PRIMARY
+    FontColor $TH_WHITE
+    FontStyle bold
+    RoundCorner 15
+    ' body = the area under a COMPOSITE state's header band.
+    ' A simple state cannot be split: name and description share one fill.
+    body {
+      BackGroundColor $TH_TINT
+    }
+  }
+  diamond {
+    BackGroundColor $TH_S4
+    LineColor $TH_S4
+  }
+  activityBar {
+    BackGroundColor $TH_S4
+    LineColor $TH_S4
+  }
+  circle {
+    start, stop, end {
+      BackGroundColor $TH_BLACK
+      LineColor $TH_BLACK
+    }
+  }
+  arrow {
+    LineColor $TH_TEXT
+    FontColor $TH_TEXT
+  }
+}
+</style>
