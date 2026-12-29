@@ -47,8 +47,11 @@ skinparam BackgroundColor $TH_WHITE
 skinparam roundCorner 15
 skinparam shadowing true
 
+skinparam actor {
+  Style Hollow
+}
+
 skinparam sequence {
-  ActorStyle Hollow
   ArrowColor $TH_TEXT
   ArrowFontColor $TH_TEXT
   LifeLineBorderColor $TH_GRAY
