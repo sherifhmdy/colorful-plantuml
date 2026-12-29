@@ -4,9 +4,9 @@
 ' $status("404") -> coloured "404, Not Found"; unknown codes fall back to the bare code.
 !function $status($code)
   !if $code == "success"
-    !return $SUCCESS["default"]
+    !return $SUCCESS.default
   !elseif $code == "error"
-    !return $ERROR["default"]
+    !return $ERROR.default
   !elseif %json_key_exists($SUCCESS, $code)
     !return $SUCCESS[$code]
   !elseif %json_key_exists($ERROR, $code)
