@@ -3,15 +3,20 @@
 
 ' $status("404") -> coloured "404, Not Found"; unknown codes fall back to the bare code.
 !function $status($code)
-  !if %json_key_exists($SUCCESS, $code)
+  !if $code == "success"
+    !return $SUCCESS["default"]
+  !elseif $code == "error"
+    !return $ERROR["default"]
+  !elseif %json_key_exists($SUCCESS, $code)
     !return $SUCCESS[$code]
   !elseif %json_key_exists($ERROR, $code)
     !return $ERROR[$code]
   !else
-    !return $code
+    !assert %false() : "Code '" + $code + "' is not supported"
   !endif
 !endfunction
 
+' $background("success") -> "#E60000"; unknown colors throw an error.
 !function $background($color)
   !if %json_key_exists($BACKGROUND, $color)
     !return $BACKGROUND[$color]
