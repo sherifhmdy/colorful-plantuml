@@ -50,7 +50,10 @@ skinparam DefaultFontName $TH_FONT
 skinparam BackgroundColor $TH_WHITE
 skinparam roundCorner 15
 skinparam shadowing true
-skinparam actorStyle Hollow
+
+skinparam actor {
+  Style Hollow
+}
 
 skinparam sequence {
   ArrowColor $TH_TEXT
