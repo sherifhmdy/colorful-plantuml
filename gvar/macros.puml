@@ -12,6 +12,14 @@
   !endif
 !endfunction
 
+!function $background($color)
+  !if %json_key_exists($BACKGROUND, $color)
+    !return $BACKGROUND[$color]
+  !else
+    !assert %false() : "Color '" + $color + "' is not supported"
+  !endif
+!endfunction
+
 ' $is_error("404") -> 1 / 0
 !function $is_error($code)
   !if %json_key_exists($ERROR, $code)

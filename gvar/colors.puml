@@ -6,7 +6,17 @@
 !$COLOR_HEAD    ?= "gray"
 !$COLOR_OPTIONS ?= "gray"
 
-' --- outcome colours ---
+' --- outcome colors ---
 !$COLOR_OK      ?= "darkgreen"
 !$COLOR_ERR     ?= "red"
 !$COLOR_REDIR   ?= "darkblue"
+
+
+' --- background colors (kept from v1; $BG.success/$BG.error mirror the maps) ---
+!$BACKGROUND = {
+    "success" : "#c3ecba7d",
+    "error"   : "#f1989836",
+    "warning" : "#f1e3b36e",
+    "info"    : "#b3d4f1a6",
+    "transparent" : "#00000000"
+}

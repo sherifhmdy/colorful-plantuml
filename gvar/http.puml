@@ -11,7 +11,7 @@
 !$OPTIONS = "<color:" + $COLOR_OPTIONS + "><b><i>OPTIONS</i></b></color>"
 
 ' --- status maps ---
-' JSON values cannot be built from variables, so colours are literal here.
+' JSON values cannot be built from variables, so colors are literal here.
 ' If you change $COLOR_OK / $COLOR_ERR / $COLOR_REDIR, update these too.
 ' Access: $SUCCESS["200"]  or  $status("200")  (see macros.puml)
 !$ERROR = {
@@ -28,8 +28,7 @@
     "500" : "<color:red><b>500, Internal Server Error</b></color>",
     "502" : "<color:red><b>502, Bad Gateway</b></color>",
     "503" : "<color:red><b>503, Service Unavailable</b></color>",
-    "504" : "<color:red><b>504, Gateway Timeout</b></color>",
-    "bg"  : "#f1989836"
+    "504" : "<color:red><b>504, Gateway Timeout</b></color>"
 }
 
 !$SUCCESS = {
@@ -40,15 +39,5 @@
     "204" : "<color:darkgreen><b>204, No Content</b></color>",
     "301" : "<color:darkblue><b>301, Moved Permanently</b></color>",
     "302" : "<color:darkblue><b>302, Found</b></color>",
-    "304" : "<color:darkblue><b>304, Not Modified</b></color>",
-    "bg"  : "#c3ecba7d"
+    "304" : "<color:darkblue><b>304, Not Modified</b></color>"
 }
-
-' --- background colours (kept from v1; $BG.success/$BG.error mirror the maps) ---
-!$BG = {
-    "eapic"   : "#ebfaa08c",
-    "ext"     : "#85fc6e79",
-    "success" : "#c3ecba7d",
-    "error"   : "#f1989836"
-}
- 
